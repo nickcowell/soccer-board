@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soccer Diagram App</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <div class="toolbar">
+      <button data-tool="select" class="active">Select/Move (V)</button>
+      <button data-tool="cone">Cone</button>
+      <button data-tool="ball">Ball</button>
+      <button data-tool="arrow">Arrow</button>
+      <button data-tool="line">Line</button>
+      <button data-tool="dashedArrow">Dashed Arrow</button>
+      <button data-tool="dashedLine">Dashed Line</button>
+      <button data-tool="curveArrow">Curved Arrow</button>
+      <button data-tool="circle">Circle</button>
+      <button data-tool="rect">Rectangle</button>
+
+      <div class="spacer"></div>
+
+      <label class="inline">
+        Formation:
+        <select id="formationSelect">
+          <option value="433">4-3-3</option>
+          <option value="4231">4-2-3-1</option>
+          <option value="352">3-5-2</option>
+          <option value="442">4-4-2</option>
+        </select>
+      </label>
+      <button id="applyBlue">Apply to Blue</button>
+      <button id="applyRed">Apply to Red</button>
+
+      <div class="spacer"></div>
+
+      <button id="undoBtn">↩ Undo</button>
+      <button id="redoBtn">↪ Redo</button>
+      <button id="saveBtn">Save Layout</button>
+      <button id="loadBtn">Load Layout</button>
+      <input type="file" id="fileInput" accept="application/json" style="display:none"/>
+      <button id="exportBtn" class="export">Export PNG</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="canvas-wrap">
+      <canvas id="pitch" width="1200" height="780"></canvas>
+    </div>
+  </main>
+
+  <footer>
+    <small>
+      Tips: V = Select. Delete removes selection. Shift = straight lines. Alt = more curve while drawing a Curved Arrow.
+      Ctrl/Cmd+Z = Undo, Ctrl/Cmd+Shift+Z = Redo.
+    </small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
